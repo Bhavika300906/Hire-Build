@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-brand: #fbbf24;
+  --color-glow: #2dd4bf;
+
+  --animate-curtain-left: curtain-left 850ms cubic-bezier(0.77, 0, 0.18, 1) 700ms forwards;
+  --animate-curtain-right: curtain-right 850ms cubic-bezier(0.77, 0, 0.18, 1) 700ms forwards;
+  --animate-fade-out: fade-out 300ms ease 550ms forwards;
+  --animate-fade-up: fade-up 300ms ease-out backwards;
+  --animate-tracking-in: tracking-in-expand 750ms cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+  --animate-pulse-ring: pulse-ring 2.8s ease-out infinite;
+
+  @keyframes curtain-left { to { transform: translateX(-100%); } }
+  @keyframes curtain-right { to { transform: translateX(100%); } }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes tracking-in-expand {
+    0% { letter-spacing: -0.5em; opacity: 0; }
+    40% { opacity: 0.6; }
+  }
+  @keyframes slide-in-blurred-bottom {
+    from { transform: translateY(32px) scaleY(1.04); transform-origin: 50% 100%; filter: blur(10px); opacity: 0; }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(251 191 36 / 0.3); }
+    70%, 100% { box-shadow: 0 0 0 18px rgb(251 191 36 / 0); }
+  }
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes border-spin { to { --angle: 360deg; } }
+
+/* backwards fill: the end state is released so hover transforms still apply */
+@utility reveal {
+  animation: slide-in-blurred-bottom 600ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+@utility glass {
+  background-color: rgb(24 24 27 / 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.08);
+}
+
+@utility hover-lift-glow {
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms, box-shadow 300ms;
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgb(251 191 36 / 0.45);
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.1), 0 20px 40px -20px rgb(251 191 36 / 0.45);
+  }
+}
+
+@utility shimmer-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-zinc-900), var(--color-zinc-900)) padding-box,
+    conic-gradient(from var(--angle), transparent 0 65%, var(--color-brand) 82%, var(--color-glow) 92%, transparent) border-box;
+  animation: border-spin 4s linear infinite;
+}
+
+@utility btn-sheen {
+  background-image: linear-gradient(110deg, var(--color-brand) 35%, #fff3c4 50%, var(--color-brand) 65%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  box-shadow: 0 0 0 1px rgb(251 191 36 / 0.4), 0 8px 24px -10px rgb(251 191 36 / 0.6);
+  transition: background-position 700ms ease, transform 150ms ease, opacity 200ms;
+  &:hover:not(:disabled) { background-position: 0 0; }
+  &:active:not(:disabled) { transform: scale(0.98); }
+}
+
+@utility micro-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-zinc-400);
+}
+
+@utility focus-ring {
+  &:focus { outline: none; }
+  &:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-zinc-950);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgb(251 191 36 / 0.11), transparent 70%),
+    radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  background-attachment: fixed;
+}
+
+/* Light theme inverts the zinc scale so every existing zinc/white utility flips without per-component variants. */
+html.light {
+  color-scheme: light;
+  --color-white: #18181b;
+  --color-zinc-50: #09090b;
+  --color-zinc-100: #18181b;
+  --color-zinc-200: #27272a;
+  --color-zinc-300: #3f3f46;
+  --color-zinc-400: #52525b;
+  --color-zinc-500: #6b6b74;
+  --color-zinc-600: #a1a1aa;
+  --color-zinc-700: #d4d4d8;
+  --color-zinc-800: #e9e9ec;
+  --color-zinc-900: #ffffff;
+  --color-zinc-950: #f6f6f7;
+  --color-brand: #f59e0b;
+  --color-glow: #0f766e;
+  --color-red-300: #b91c1c;
+}
+
+html.light body {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgb(245 158 11 / 0.14), transparent 70%),
+    radial-gradient(rgb(24 24 27 / 0.07) 1px, transparent 1px);
+}
+
+html.light .glass {
+  background-color: rgb(255 255 255 / 0.75);
+  border-color: rgb(24 24 27 / 0.1);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.9), 0 1px 2px 0 rgb(24 24 27 / 0.04);
+}
+
+/* Amber text needs a darker shade to stay legible on light surfaces; amber fills keep dark text. */
+html.light .text-brand { color: #b45309; }
+html.light :is(.bg-brand, .btn-sheen) { color: #18181b; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

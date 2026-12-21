@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+!.env.example
+.local_db.json
+*firebase*adminsdk*.json
